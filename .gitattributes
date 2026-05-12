@@ -1,0 +1,51 @@
+# Default: auto-detect text files and normalize to LF in the repo.
+* text=auto eol=lf
+
+# Source code — always LF
+*.kt          text eol=lf diff=kotlin
+*.kts         text eol=lf diff=kotlin
+*.java        text eol=lf diff=java
+*.xml         text eol=lf
+*.json        text eol=lf
+*.yml         text eol=lf
+*.yaml        text eol=lf
+*.toml        text eol=lf
+*.md          text eol=lf
+*.properties  text eol=lf
+*.pro         text eol=lf
+
+# Shell / wrappers
+gradlew       text eol=lf
+*.sh          text eol=lf
+
+# Windows-only scripts must keep CRLF or they will not run on Windows
+*.bat         text eol=crlf
+*.cmd         text eol=crlf
+
+# Binary assets — never normalize, never diff as text
+*.png         binary
+*.jpg         binary
+*.jpeg        binary
+*.gif         binary
+*.webp        binary
+*.ico         binary
+*.svg         text eol=lf
+*.ttf         binary
+*.otf         binary
+*.woff        binary
+*.woff2       binary
+*.mp3         binary
+*.mp4         binary
+*.wav         binary
+*.aac         binary
+
+# Android / Java archives
+*.jar         binary
+*.aar         binary
+*.apk         binary
+*.aab         binary
+*.dex         binary
+*.so          binary
+*.class       binary
+*.keystore    binary
+*.jks         binary
