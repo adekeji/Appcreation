@@ -7,21 +7,33 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.ShoppingCart
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.techparts.store.ui.navigation.Routes
 import com.techparts.store.ui.screen.CartScreen
 import com.techparts.store.ui.screen.HomeScreen
 import com.techparts.store.ui.screen.ProductDetailScreen
 import com.techparts.store.ui.theme.TechPartsStoreTheme
 import dagger.hilt.android.AndroidEntryPoint
+import kotlin.reflect.KClass
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -43,19 +55,31 @@ fun TechPartsStoreApp() {
     val currentDestination = navBackStackEntry?.destination
 
     val bottomNavItems = listOf(
-        BottomNavItem("home", stringResource(R.string.home), Icons.Default.Home),
-        BottomNavItem("cart", stringResource(R.string.cart), Icons.Default.ShoppingCart)
+        BottomNavItem(
+            route = Routes.Home,
+            routeClass = Routes.Home::class,
+            label = stringResource(R.string.home),
+            icon = Icons.Default.Home,
+        ),
+        BottomNavItem(
+            route = Routes.Cart,
+            routeClass = Routes.Cart::class,
+            label = stringResource(R.string.cart),
+            icon = Icons.Default.ShoppingCart,
+        ),
     )
+
+    val showBottomBar = currentDestination?.hasRoute<Routes.ProductDetail>() != true
 
     Scaffold(
         bottomBar = {
-            if (currentDestination?.route != "product_detail/{productId}") {
+            if (showBottomBar) {
                 NavigationBar {
                     bottomNavItems.forEach { item ->
                         NavigationBarItem(
                             icon = { Icon(item.icon, contentDescription = null) },
                             label = { Text(item.label) },
-                            selected = currentDestination?.hierarchy?.any { it.route == item.route } == true,
+                            selected = currentDestination.isOnRoute(item.routeClass),
                             onClick = {
                                 navController.navigate(item.route) {
                                     popUpTo(navController.graph.findStartDestination().id) {
@@ -73,23 +97,23 @@ fun TechPartsStoreApp() {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = "home",
+            startDestination = Routes.Home,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable("home") {
+            composable<Routes.Home> {
                 HomeScreen(
                     onProductClick = { productId ->
-                        navController.navigate("product_detail/$productId")
+                        navController.navigate(Routes.ProductDetail(productId))
                     }
                 )
             }
-            composable("cart") {
+            composable<Routes.Cart> {
                 CartScreen()
             }
-            composable("product_detail/{productId}") { backStackEntry ->
-                val productId = backStackEntry.arguments?.getString("productId") ?: ""
+            composable<Routes.ProductDetail> { backStackEntry ->
+                val route: Routes.ProductDetail = backStackEntry.toRoute()
                 ProductDetailScreen(
-                    productId = productId,
+                    productId = route.productId,
                     onBackClick = { navController.popBackStack() }
                 )
             }
@@ -97,8 +121,14 @@ fun TechPartsStoreApp() {
     }
 }
 
-data class BottomNavItem(
-    val route: String,
+private fun NavDestination?.isOnRoute(routeClass: KClass<*>): Boolean {
+    if (this == null) return false
+    return hierarchy.any { it.hasRoute(routeClass) }
+}
+
+private data class BottomNavItem(
+    val route: Any,
+    val routeClass: KClass<*>,
     val label: String,
-    val icon: androidx.compose.ui.graphics.vector.ImageVector
+    val icon: ImageVector,
 )
