@@ -27,6 +27,8 @@ fun CartScreen(
     viewModel: CartViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // K2 cannot smart-cast properties of a delegated `val`, so extract once.
+    val errorMessage = uiState.errorMessage
 
     Column(
         modifier = Modifier
@@ -50,14 +52,14 @@ fun CartScreen(
                     CircularProgressIndicator()
                 }
             }
-            uiState.errorMessage != null -> {
+            errorMessage != null -> {
                 Column(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = uiState.errorMessage,
+                        text = errorMessage,
                         color = MaterialTheme.colorScheme.error
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -199,12 +201,12 @@ fun CartItemCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(
-                        onClick = { 
+                        onClick = {
                             onQuantityChange(product.id, cartItem.quantity - 1)
                         },
                         enabled = cartItem.quantity > 1
                     ) {
-                        Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Decrease quantity")
+                        Icon(Icons.Default.Remove, contentDescription = "Decrease quantity")
                     }
                     Text(
                         text = cartItem.quantity.toString(),

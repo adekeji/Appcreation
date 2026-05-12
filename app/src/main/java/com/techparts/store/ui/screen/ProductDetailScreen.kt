@@ -29,6 +29,9 @@ fun ProductDetailScreen(
     viewModel: ProductDetailViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // K2 cannot smart-cast properties of a delegated `val`, so extract once.
+    val errorMessage = uiState.errorMessage
+    val product = uiState.product
 
     LaunchedEffect(productId) {
         viewModel.loadProduct(productId)
@@ -57,7 +60,7 @@ fun ProductDetailScreen(
                     CircularProgressIndicator()
                 }
             }
-            uiState.errorMessage != null -> {
+            errorMessage != null -> {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -66,7 +69,7 @@ fun ProductDetailScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = uiState.errorMessage,
+                        text = errorMessage,
                         color = MaterialTheme.colorScheme.error
                     )
                     Spacer(modifier = Modifier.height(8.dp))
@@ -75,9 +78,9 @@ fun ProductDetailScreen(
                     }
                 }
             }
-            uiState.product != null -> {
+            product != null -> {
                 ProductDetailContent(
-                    product = uiState.product,
+                    product = product,
                     onAddToCart = { viewModel.addToCart(productId) },
                     modifier = Modifier.padding(paddingValues)
                 )

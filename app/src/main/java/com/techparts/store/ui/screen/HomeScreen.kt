@@ -31,6 +31,9 @@ fun HomeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
+    // K2 cannot smart-cast properties of a delegated `val`, so extract the nullable
+    // once into a local. See https://youtrack.jetbrains.com/issue/KT-7186 .
+    val errorMessage = uiState.errorMessage
 
     Column(
         modifier = Modifier
@@ -82,14 +85,14 @@ fun HomeScreen(
                     CircularProgressIndicator()
                 }
             }
-            uiState.errorMessage != null -> {
+            errorMessage != null -> {
                 Column(
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = uiState.errorMessage,
+                        text = errorMessage,
                         color = MaterialTheme.colorScheme.error
                     )
                     Spacer(modifier = Modifier.height(8.dp))

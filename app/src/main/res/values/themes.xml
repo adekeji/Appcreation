@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.TechPartsStore" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <item name="colorPrimary">@color/md_theme_light_primary</item>
+    <!--
+        Base activity theme for our Compose-only app. We deliberately parent off the
+        platform Material theme so we don't have to pull in AppCompat or the Material
+        Components for Views library purely to satisfy a single launcher theme — the
+        Compose `TechPartsStoreTheme` controls all colors and typography inside the app.
+    -->
+    <style name="Base.Theme.TechPartsStore" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/md_theme_light_primary</item>
+        <item name="android:statusBarColor">@color/md_theme_light_primary</item>
+        <item name="android:windowBackground">@color/md_theme_light_background</item>
     </style>
 
     <style name="Theme.TechPartsStore" parent="Base.Theme.TechPartsStore" />
