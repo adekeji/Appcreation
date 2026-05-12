@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">TechParts Store</string>
+    <string name="welcome_message">Find the best computer and laptop parts</string>
+    <string name="search_hint">Search for parts...</string>
+    <string name="cart">Cart</string>
+    <string name="profile">Profile</string>
+    <string name="home">Home</string>
+    <string name="categories">Categories</string>
+    <string name="add_to_cart">Add to Cart</string>
+    <string name="price">Price: $%1$s</string>
+    <string name="in_stock">In Stock</string>
+    <string name="out_of_stock">Out of Stock</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="processors">Processors</string>
+    <string name="graphics_cards">Graphics Cards</string>
+    <string name="memory">Memory</string>
+    <string name="storage">Storage</string>
+    <string name="motherboards">Motherboards</string>
+    <string name="laptops">Laptops</string>
+    <string name="desktops">Desktops</string>
+    <string name="accessories">Accessories</string>
+</resources>
